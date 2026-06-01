@@ -198,7 +198,7 @@ async function submitOrder() {
             price: priceText,
             priceNumber: priceNumber, 
             status: "انتظار التجهيز",
-            notes: "", // حقل الملاحظات التفاعلي الافتراضي
+            notes: "",
             timestamp: serverTimestamp()
         });
 
@@ -220,13 +220,30 @@ async function submitOrder() {
 async function addProduct() {
     const name = document.getElementById('p-name').value.trim();
     const price = document.getElementById('p-price').value.trim();
-    const imgUrl = document.getElementById('p-img').value.trim();
+    let imgUrl = document.getElementById('p-img').value.trim();
     const color = document.getElementById('p-color').value;
     const cat = document.getElementById('p-category').value;
 
     if (!name || !price) {
         alert("يرجى إدخال اسم الصنف وسعر الكيلو!");
         return;
+    }
+
+    // المعالج الذكي التلقائي لروابط جوجل درايف وتحويلها إلى سيرفر lh3 المضمون لايف
+    if (imgUrl.includes("drive.google.com")) {
+        let fileId = "";
+        const matchD = imgUrl.match(/\/d\/([a-zA-Z0-9_-]+)/);
+        const matchId = imgUrl.match(/id=([a-zA-Z0-9_-]+)/);
+        
+        if (matchD && matchD[1]) {
+            fileId = matchD[1];
+        } else if (matchId && matchId[1]) {
+            fileId = matchId[1];
+        }
+
+        if (fileId) {
+            imgUrl = `https://lh3.googleusercontent.com/d/${fileId}`;
+        }
     }
 
     try {
@@ -240,6 +257,7 @@ async function addProduct() {
         document.getElementById('p-name').value = '';
         document.getElementById('p-price').value = '';
         document.getElementById('p-img').value = '';
+        alert("🚀 تم تحويل الرابط تلقائيًا ونشر الصنف بنجاح!");
     } catch (e) {
         console.error(e);
     }
