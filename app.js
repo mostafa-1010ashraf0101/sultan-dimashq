@@ -257,7 +257,7 @@ async function addProduct() {
         document.getElementById('p-name').value = '';
         document.getElementById('p-price').value = '';
         document.getElementById('p-img').value = '';
-        alert("🚀 تم تحويل الرابط تلقائيًا ونشر الصنف بنجاح!");
+        alert(" تم تحويل الرابط تلقائيًا ونشر الصنف بنجاح!");
     } catch (e) {
         console.error(e);
     }
@@ -364,14 +364,14 @@ async function saveOrderNote(id) {
     const noteVal = document.getElementById(`note-${id}`).value.trim();
     try {
         await updateDoc(doc(db, "orders", id), { notes: noteVal });
-        alert("📝 تم حفظ الملاحظة الإدارية على الأوردر بنجاح لايف!");
+        alert(" تم حفظ الملاحظة الإدارية على الأوردر بنجاح لايف!");
     } catch(e) {
         alert("خطأ في حفظ الملاحظة");
     }
 }
 
 async function deleteOrderCS(id) {
-    if (confirm("🚨 هل أنت متأكد من إلغاء وحذف هذا الأوردر تماماً من السيستم؟")) {
+    if (confirm(" هل أنت متأكد من إلغاء وحذف هذا الأوردر تماماً من السيستم؟")) {
         await deleteDoc(doc(db, "orders", id));
     }
 }
