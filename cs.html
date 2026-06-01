@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منظومة العمليات اللوجستية والـ CS | Sultan dimashq Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+        body { background: #faf9f6; color: #1a1c1d; padding: 40px 3%; }
+        .cs-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; padding-bottom: 15px; border-bottom: 1px solid #e1e3e5; }
+        .badge-count { background: #008060; color: white; padding: 6px 16px; border-radius: 20px; font-weight: 700; font-size: 14px; }
+        
+        .table-container { background: #fff; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.02); border: 1px solid #e1e3e5; overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; text-align: right; min-width: 1000px; }
+        th { background: #f4f6f8; padding: 16px 15px; font-weight: 700; font-size: 14px; border-bottom: 2px solid #e1e3e5; color: #404244; }
+        td { padding: 14px 15px; font-size: 14px; border-bottom: 1px solid #f0f0f0; vertical-align: middle; }
+        tr:hover { background: #f9fafb; }
+        
+        .status-badge { display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 700; background: #e4e6e7; color: #4a4a4a; white-space: nowrap; }
+        .status-success { background: #e0f5ee; color: #008060; }
+        .status-progress { background: #fff4e5; color: #b98900; }
+        
+        select, .note-input { padding: 8px 10px; border-radius: 6px; border: 1px solid #8c9196; font-size: 13px; outline: none; font-family: 'Cairo', sans-serif; }
+        select { font-weight: 600; cursor: pointer; background: #fff; }
+        .note-input { width: 150px; transition: 0.2s; }
+        .note-input:focus { border-color: #008060; width: 200px; }
+        
+        .action-btn { border: none; padding: 8px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: 'Cairo', sans-serif; transition: 0.2s; }
+        .btn-save { background: #008060; color: white; margin-right: 5px; }
+        .btn-save:hover { background: #006e52; }
+        .btn-cancel { background: #fff; color: #bf0711; border: 1px solid #bf0711; }
+        .btn-cancel:hover { background: #bf0711; color: white; }
+    </style>
+</head>
+<body>
+
+    <div class="cs-header">
+        <div>
+            <h1 style="font-weight: 800; font-size: 24px;">لوحة العمليات اللوجستية وإدارة الطلبات الحية (CS Dashboard) 📞</h1>
+            <p style="color: #6d7175; font-size: 14px; margin-top: 4px;">تحكم كامل ومباشر: تحديث الحالات، تدوين الملاحظات الإدارية، وإلغاء الطلبات لحظياً.</p>
+        </div>
+        <span class="badge-count" id="orders-count">جاري الاتصال بقاعدة البيانات..</span>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>المستلم</th>
+                    <th>الهاتف</th>
+                    <th>العنوان بالتفصيل</th>
+                    <th>الطلبية والأوزان</th>
+                    <th>الحساب الإجمالي</th>
+                    <th>حالة الأوردر</th>
+                    <th>ملاحظات الـ Call Center</th>
+                    <th>إجراءات التحكم والعمليات</th>
+                </tr>
+            </thead>
+            <tbody id="cs-orders-body">
+                <tr>
+                    <td colspan="8" style="text-align: center; color: #6d7175; padding: 40px;">جاري مراقبة أوردرات السحابة الحية...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script type="module" src="app.js"></script>
+    <script type="module">
+        // كود حماية حظر الدخول لغير المصرح لهم
+const password = prompt("من فضلك أدخل كلمة مرور النظام الإداري:");
+if (password !== "mostafa123_09") {  // اكتب الباسورد اللي يعجبك هنا
+    alert("كلمة مرور خاطئة! لا يمكن الدخول.");
+    document.body.innerHTML = "<h1 style='text-align:center; margin-top:100px;'>غير مصرح لك بدخول هذه الصفحة ❌</h1>";
+}
+        window.addEventListener('DOMContentLoaded', () => {
+            if (window.listenToOrdersCS) {
+                window.listenToOrdersCS();
+            }
+        });
+    </script>
+</body>
+</html>
